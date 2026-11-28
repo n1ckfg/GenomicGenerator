@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  AFTER: generation 1. Each component expresses the weighted-average genome
+  computed in PROVENANCE.md (seed 32a7b41f...). Snaps are noted inline.
+-->
+<html lang="en" data-typeface="humanist-sans" data-align="left" data-nav="static-top" data-cta="outline">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiln &amp; Field (gen 1)</title>
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    :root {
+      /* Visual System -- blend of V6, V1, V4, V7, V5 */
+      --space: 1.1875rem;         /* density 0.4140 -> 1.5 - 0.75 * 0.414 = 1.1895rem, snapped to 19px */
+      --ratio: 1.414;             /* type_scale_ratio 1.4078, snapped to 1.414 (augmented fourth) */
+      --radius: 12px;             /* corner_radius_px 12.3916, snapped to 12 */
+      --accent-hue: 134;          /* accent_hue_deg 134.16 (circular mean), snapped to 134 */
+                                  /* typeface_class humanist-sans (0.5503) -> data-typeface */
+      /* Composition -- blend of V6, V9, V8, V2, V0 */
+      --max-width: 1056px;        /* content_max_width_px 1058.048, snapped to 1056 (16px grid) */
+      --hero-height: 53vh;        /* hero_height_vh 53.039, snapped to 53 */
+      --cols: 2;                  /* grid_columns 2.4127, snapped to 2 */
+      --section-gap: 7rem;        /* section_spacing_rem 6.8974, snapped to 7 */
+                                  /* alignment left (0.6405) -> data-align */
+      /* Interaction -- blend of V4, V0, V2, V3, V8 */
+      --transition: 266ms;        /* transition_ms 265.984, snapped to 266 */
+      --lift: 2px;                /* hover_lift_px 1.6582, snapped to 2 */
+      --reveal: 0.43;             /* scroll_reveal_strength 0.4295, snapped to 0.43 */
+                                  /* nav_pattern static-top (0.6286) -> data-nav */
+                                  /* cta_style outline (0.4168) -> data-cta */
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-shell">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="#">Kiln &amp; Field</a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#classes">Classes</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <section class="wrap">
+      <div class="hero reveal">
+        <p class="eyebrow">Small-batch stoneware</p>
+        <h1>Pots made slowly, for tables used daily.</h1>
+        <p class="muted">Wheel-thrown mugs, bowls, and vases, fired in a wood kiln at the edge of a hayfield. Each glaze run is a little different.</p>
+        <p><a class="cta" href="#work">See the latest firing</a></p>
+      </div>
+    </section>
+
+    <section id="work" class="wrap">
+      <div class="section-head reveal stack">
+        <p class="eyebrow">Latest firing</p>
+        <h2>Fresh from the kiln</h2>
+        <p class="muted">Six pieces from the October firing. Each is one of a kind.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal"><div class="swatch g1"></div><div class="body"><h3>Ash-glaze mug</h3><p class="muted">350 ml, natural ash run</p></div></article>
+        <article class="card reveal"><div class="swatch g2"></div><div class="body"><h3>Celadon bowl</h3><p class="muted">18 cm, pooled blue-grey</p></div></article>
+        <article class="card reveal"><div class="swatch g3"></div><div class="body"><h3>Shino vase</h3><p class="muted">24 cm, carbon trap</p></div></article>
+        <article class="card reveal"><div class="swatch g4"></div><div class="body"><h3>Iron-red plate</h3><p class="muted">26 cm, kaki glaze</p></div></article>
+        <article class="card reveal"><div class="swatch g5"></div><div class="body"><h3>Oribe cup set</h3><p class="muted">Set of four, copper green</p></div></article>
+        <article class="card reveal"><div class="swatch g6"></div><div class="body"><h3>Tenmoku jar</h3><p class="muted">Lidded, 1.2 L</p></div></article>
+      </div>
+    </section>
+
+    <section id="studio" class="wrap">
+      <div class="section-head reveal stack">
+        <p class="eyebrow">The studio</p>
+        <h2>One wheel, one kiln, four firings a year</h2>
+        <p>The studio is a converted dairy barn. Clay is dug locally and wedged by hand. The kiln burns for thirty hours each firing, and ash from the wood settles on the pots as glaze.</p>
+      </div>
+    </section>
+
+    <section id="classes" class="wrap">
+      <div class="section-head reveal stack">
+        <p class="eyebrow">Classes</p>
+        <h2>Learn on the wheel</h2>
+        <p>Six-week beginner courses run each season, with eight students per course. Your pieces go into the next wood firing.</p>
+        <p><a class="cta" href="#">Join the waitlist</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap muted">Kiln &amp; Field is a fictional studio made for the Genomic Generator example.</div>
+  </footer>
+
+  <script src="../reveal.js"></script>
+</body>
+</html>

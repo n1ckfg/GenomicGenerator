@@ -1,0 +1,100 @@
+<!doctype html>
+<!--
+  BEFORE: the prior. Every component uses its prior variation (V3), the
+  version an LLM produces without the Genomic Generator.
+    Visual System  V3 SaaS Default
+    Composition    V3 Centered Landing
+    Interaction    V3 Standard App
+-->
+<html lang="en" data-typeface="humanist-sans" data-align="center" data-nav="sticky-top" data-cta="solid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiln &amp; Field (before)</title>
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    :root {
+      /* Visual System -- V3 SaaS Default */
+      --space: 1.125rem;          /* density 0.5   -> 1.5rem - 0.75rem * 0.5 */
+      --ratio: 1.25;              /* type_scale_ratio 1.25 */
+      --radius: 8px;              /* corner_radius_px 8 */
+      --accent-hue: 220;          /* accent_hue_deg 220 */
+                                  /* typeface_class humanist-sans -> data-typeface */
+      /* Composition -- V3 Centered Landing */
+      --max-width: 1100px;        /* content_max_width_px 1100 */
+      --hero-height: 60vh;        /* hero_height_vh 60 */
+      --cols: 3;                  /* grid_columns 3 */
+      --section-gap: 5rem;        /* section_spacing_rem 5 */
+                                  /* alignment center -> data-align */
+      /* Interaction -- V3 Standard App */
+      --transition: 200ms;        /* transition_ms 200 */
+      --lift: 2px;                /* hover_lift_px 2 */
+      --reveal: 0.3;              /* scroll_reveal_strength 0.3 */
+                                  /* nav_pattern sticky-top -> data-nav */
+                                  /* cta_style solid -> data-cta */
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-shell">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="#">Kiln &amp; Field</a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#classes">Classes</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <section class="wrap">
+      <div class="hero reveal">
+        <p class="eyebrow">Small-batch stoneware</p>
+        <h1>Pots made slowly, for tables used daily.</h1>
+        <p class="muted">Wheel-thrown mugs, bowls, and vases, fired in a wood kiln at the edge of a hayfield. Each glaze run is a little different.</p>
+        <p><a class="cta" href="#work">See the latest firing</a></p>
+      </div>
+    </section>
+
+    <section id="work" class="wrap">
+      <div class="section-head reveal stack">
+        <p class="eyebrow">Latest firing</p>
+        <h2>Fresh from the kiln</h2>
+        <p class="muted">Six pieces from the October firing. Each is one of a kind.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal"><div class="swatch g1"></div><div class="body"><h3>Ash-glaze mug</h3><p class="muted">350 ml, natural ash run</p></div></article>
+        <article class="card reveal"><div class="swatch g2"></div><div class="body"><h3>Celadon bowl</h3><p class="muted">18 cm, pooled blue-grey</p></div></article>
+        <article class="card reveal"><div class="swatch g3"></div><div class="body"><h3>Shino vase</h3><p class="muted">24 cm, carbon trap</p></div></article>
+        <article class="card reveal"><div class="swatch g4"></div><div class="body"><h3>Iron-red plate</h3><p class="muted">26 cm, kaki glaze</p></div></article>
+        <article class="card reveal"><div class="swatch g5"></div><div class="body"><h3>Oribe cup set</h3><p class="muted">Set of four, copper green</p></div></article>
+        <article class="card reveal"><div class="swatch g6"></div><div class="body"><h3>Tenmoku jar</h3><p class="muted">Lidded, 1.2 L</p></div></article>
+      </div>
+    </section>
+
+    <section id="studio" class="wrap">
+      <div class="section-head reveal stack">
+        <p class="eyebrow">The studio</p>
+        <h2>One wheel, one kiln, four firings a year</h2>
+        <p>The studio is a converted dairy barn. Clay is dug locally and wedged by hand. The kiln burns for thirty hours each firing, and ash from the wood settles on the pots as glaze.</p>
+      </div>
+    </section>
+
+    <section id="classes" class="wrap">
+      <div class="section-head reveal stack">
+        <p class="eyebrow">Classes</p>
+        <h2>Learn on the wheel</h2>
+        <p>Six-week beginner courses run each season, with eight students per course. Your pieces go into the next wood firing.</p>
+        <p><a class="cta" href="#">Join the waitlist</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap muted">Kiln &amp; Field is a fictional studio made for the Genomic Generator example.</div>
+  </footer>
+
+  <script src="../reveal.js"></script>
+</body>
+</html>

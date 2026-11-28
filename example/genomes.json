@@ -1,0 +1,534 @@
+{
+  "project": "Kiln & Field (fictional ceramics studio landing page)",
+  "generation": 1,
+  "date": "2026-11-27",
+  "seed": "32a7b41fd03bb5182456fb28a3debb03f4a9281d68514fe4e5b05580fadb942616d065df2253dd704209c994c8b35feb4ba7a39c90093b21aa936da2",
+  "components": [
+    {
+      "name": "Visual System",
+      "genes": {
+        "density": {
+          "type": "num",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "note": "0 = airy spacing, 1 = tight spacing"
+        },
+        "type_scale_ratio": {
+          "type": "num",
+          "range": [
+            1.125,
+            1.618
+          ],
+          "note": "modular type scale ratio"
+        },
+        "corner_radius_px": {
+          "type": "num",
+          "range": [
+            0,
+            24
+          ],
+          "note": "radius on cards, buttons, images"
+        },
+        "accent_hue_deg": {
+          "type": "circ",
+          "range": [
+            0,
+            360
+          ],
+          "note": "accent color hue (OKLCH)"
+        },
+        "typeface_class": {
+          "type": "cat",
+          "options": [
+            "serif",
+            "humanist-sans",
+            "grotesk",
+            "mono"
+          ]
+        }
+      },
+      "variations": [
+        {
+          "id": 0,
+          "name": "Newsprint",
+          "concept": "Tight columns, red ink, serif text",
+          "genes": {
+            "density": 0.7,
+            "type_scale_ratio": 1.333,
+            "corner_radius_px": 0,
+            "accent_hue_deg": 0,
+            "typeface_class": "serif"
+          }
+        },
+        {
+          "id": 1,
+          "name": "Soft Studio",
+          "concept": "Clay tones, roomy, rounded",
+          "genes": {
+            "density": 0.3,
+            "type_scale_ratio": 1.5,
+            "corner_radius_px": 16,
+            "accent_hue_deg": 28,
+            "typeface_class": "humanist-sans"
+          }
+        },
+        {
+          "id": 2,
+          "name": "Brutal Grid",
+          "concept": "Hard edges, yellow, dense",
+          "genes": {
+            "density": 0.95,
+            "type_scale_ratio": 1.414,
+            "corner_radius_px": 0,
+            "accent_hue_deg": 60,
+            "typeface_class": "grotesk"
+          }
+        },
+        {
+          "id": 3,
+          "name": "SaaS Default",
+          "concept": "PRIOR: the blue, 8px-radius look the LLM reaches for first",
+          "prior": true,
+          "genes": {
+            "density": 0.5,
+            "type_scale_ratio": 1.25,
+            "corner_radius_px": 8,
+            "accent_hue_deg": 220,
+            "typeface_class": "humanist-sans"
+          }
+        },
+        {
+          "id": 4,
+          "name": "Gallery Label",
+          "concept": "Museum wall text, green accent",
+          "genes": {
+            "density": 0.6,
+            "type_scale_ratio": 1.25,
+            "corner_radius_px": 4,
+            "accent_hue_deg": 150,
+            "typeface_class": "serif"
+          }
+        },
+        {
+          "id": 5,
+          "name": "Swiss Poster",
+          "concept": "Grotesk, strong red, near-square",
+          "genes": {
+            "density": 0.8,
+            "type_scale_ratio": 1.2,
+            "corner_radius_px": 2,
+            "accent_hue_deg": 350,
+            "typeface_class": "grotesk"
+          }
+        },
+        {
+          "id": 6,
+          "name": "Terminal",
+          "concept": "Monospace, green phosphor, no radius",
+          "genes": {
+            "density": 0.9,
+            "type_scale_ratio": 1.125,
+            "corner_radius_px": 0,
+            "accent_hue_deg": 120,
+            "typeface_class": "mono"
+          }
+        },
+        {
+          "id": 7,
+          "name": "Airy Pebble",
+          "concept": "Large type steps, very round, sea-glass teal",
+          "genes": {
+            "density": 0.1,
+            "type_scale_ratio": 1.618,
+            "corner_radius_px": 24,
+            "accent_hue_deg": 190,
+            "typeface_class": "humanist-sans"
+          }
+        },
+        {
+          "id": 8,
+          "name": "Editorial Luxe",
+          "concept": "Golden-ratio serif headlines, ochre, sharp",
+          "genes": {
+            "density": 0.2,
+            "type_scale_ratio": 1.618,
+            "corner_radius_px": 0,
+            "accent_hue_deg": 40,
+            "typeface_class": "serif"
+          }
+        },
+        {
+          "id": 9,
+          "name": "Night Market",
+          "concept": "Magenta accent, compact, slightly rounded",
+          "genes": {
+            "density": 0.75,
+            "type_scale_ratio": 1.333,
+            "corner_radius_px": 12,
+            "accent_hue_deg": 300,
+            "typeface_class": "grotesk"
+          }
+        }
+      ],
+      "implementation": {
+        "density": "0.4140 -> --space: 1.1875rem (1.5 - 0.75 * 0.414 = 1.1895rem, snapped to 19px)",
+        "type_scale_ratio": "1.4078 -> --ratio: 1.414 (augmented fourth)",
+        "corner_radius_px": "12.3916 -> --radius: 12px",
+        "accent_hue_deg": "134.16 -> --accent-hue: 134 (OKLCH)",
+        "typeface_class": "humanist-sans -> data-typeface=\"humanist-sans\" (unchanged from before)"
+      }
+    },
+    {
+      "name": "Composition",
+      "genes": {
+        "content_max_width_px": {
+          "type": "num",
+          "range": [
+            640,
+            1440
+          ],
+          "note": "max width of the main column"
+        },
+        "hero_height_vh": {
+          "type": "num",
+          "range": [
+            30,
+            100
+          ],
+          "note": "minimum hero height"
+        },
+        "grid_columns": {
+          "type": "num",
+          "range": [
+            1,
+            4
+          ],
+          "note": "columns in the work grid (snap to integer)"
+        },
+        "section_spacing_rem": {
+          "type": "num",
+          "range": [
+            2,
+            10
+          ],
+          "note": "vertical gap between sections"
+        },
+        "alignment": {
+          "type": "cat",
+          "options": [
+            "left",
+            "center",
+            "asymmetric"
+          ]
+        }
+      },
+      "variations": [
+        {
+          "id": 0,
+          "name": "Single Column Essay",
+          "concept": "One narrow reading column",
+          "genes": {
+            "content_max_width_px": 680,
+            "hero_height_vh": 40,
+            "grid_columns": 1,
+            "section_spacing_rem": 6,
+            "alignment": "left"
+          }
+        },
+        {
+          "id": 1,
+          "name": "Full-Bleed Hero",
+          "concept": "Full-screen opener, centered",
+          "genes": {
+            "content_max_width_px": 1280,
+            "hero_height_vh": 100,
+            "grid_columns": 3,
+            "section_spacing_rem": 8,
+            "alignment": "center"
+          }
+        },
+        {
+          "id": 2,
+          "name": "Magazine Spread",
+          "concept": "Wide, offset blocks, four-up grid",
+          "genes": {
+            "content_max_width_px": 1200,
+            "hero_height_vh": 70,
+            "grid_columns": 4,
+            "section_spacing_rem": 5,
+            "alignment": "asymmetric"
+          }
+        },
+        {
+          "id": 3,
+          "name": "Centered Landing",
+          "concept": "PRIOR: centered hero, three cards",
+          "prior": true,
+          "genes": {
+            "content_max_width_px": 1100,
+            "hero_height_vh": 60,
+            "grid_columns": 3,
+            "section_spacing_rem": 5,
+            "alignment": "center"
+          }
+        },
+        {
+          "id": 4,
+          "name": "Narrow Gallery",
+          "concept": "Two-up grid, lots of air",
+          "genes": {
+            "content_max_width_px": 900,
+            "hero_height_vh": 50,
+            "grid_columns": 2,
+            "section_spacing_rem": 9,
+            "alignment": "left"
+          }
+        },
+        {
+          "id": 5,
+          "name": "Dense Catalog",
+          "concept": "Shop-like, short hero, four-up",
+          "genes": {
+            "content_max_width_px": 1440,
+            "hero_height_vh": 30,
+            "grid_columns": 4,
+            "section_spacing_rem": 2,
+            "alignment": "left"
+          }
+        },
+        {
+          "id": 6,
+          "name": "Split Hero",
+          "concept": "Text and image side by side",
+          "genes": {
+            "content_max_width_px": 1200,
+            "hero_height_vh": 80,
+            "grid_columns": 2,
+            "section_spacing_rem": 6,
+            "alignment": "asymmetric"
+          }
+        },
+        {
+          "id": 7,
+          "name": "Zine",
+          "concept": "Tall opener, tight, off-axis",
+          "genes": {
+            "content_max_width_px": 760,
+            "hero_height_vh": 90,
+            "grid_columns": 1,
+            "section_spacing_rem": 3,
+            "alignment": "asymmetric"
+          }
+        },
+        {
+          "id": 8,
+          "name": "Wide Editorial",
+          "concept": "Wide measure, huge section breaks",
+          "genes": {
+            "content_max_width_px": 1360,
+            "hero_height_vh": 55,
+            "grid_columns": 3,
+            "section_spacing_rem": 10,
+            "alignment": "left"
+          }
+        },
+        {
+          "id": 9,
+          "name": "Card Mosaic",
+          "concept": "Short hero, centered four-up mosaic",
+          "genes": {
+            "content_max_width_px": 1040,
+            "hero_height_vh": 35,
+            "grid_columns": 4,
+            "section_spacing_rem": 4,
+            "alignment": "center"
+          }
+        }
+      ],
+      "implementation": {
+        "content_max_width_px": "1058.048 -> --max-width: 1056px (16px grid)",
+        "hero_height_vh": "53.039 -> --hero-height: 53vh",
+        "grid_columns": "2.4127 -> --cols: 2",
+        "section_spacing_rem": "6.8974 -> --section-gap: 7rem",
+        "alignment": "left -> data-align=\"left\""
+      }
+    },
+    {
+      "name": "Interaction",
+      "genes": {
+        "transition_ms": {
+          "type": "num",
+          "range": [
+            0,
+            600
+          ],
+          "note": "hover/focus transition duration"
+        },
+        "hover_lift_px": {
+          "type": "num",
+          "range": [
+            0,
+            8
+          ],
+          "note": "how far cards rise on hover"
+        },
+        "scroll_reveal_strength": {
+          "type": "num",
+          "range": [
+            0,
+            1
+          ],
+          "note": "0 = no reveal; 1 = fade + 40px rise"
+        },
+        "nav_pattern": {
+          "type": "cat",
+          "options": [
+            "static-top",
+            "sticky-top",
+            "floating-pill"
+          ]
+        },
+        "cta_style": {
+          "type": "cat",
+          "options": [
+            "solid",
+            "outline",
+            "underline-link"
+          ]
+        }
+      },
+      "variations": [
+        {
+          "id": 0,
+          "name": "Instant",
+          "concept": "No motion at all",
+          "genes": {
+            "transition_ms": 0,
+            "hover_lift_px": 0,
+            "scroll_reveal_strength": 0.0,
+            "nav_pattern": "static-top",
+            "cta_style": "underline-link"
+          }
+        },
+        {
+          "id": 1,
+          "name": "Springy",
+          "concept": "Bouncy lifts, floating nav",
+          "genes": {
+            "transition_ms": 450,
+            "hover_lift_px": 6,
+            "scroll_reveal_strength": 0.8,
+            "nav_pattern": "floating-pill",
+            "cta_style": "solid"
+          }
+        },
+        {
+          "id": 2,
+          "name": "Calm Fade",
+          "concept": "Slow fades, nothing moves up",
+          "genes": {
+            "transition_ms": 600,
+            "hover_lift_px": 0,
+            "scroll_reveal_strength": 1.0,
+            "nav_pattern": "static-top",
+            "cta_style": "outline"
+          }
+        },
+        {
+          "id": 3,
+          "name": "Standard App",
+          "concept": "PRIOR: 200ms, small lift, sticky bar",
+          "prior": true,
+          "genes": {
+            "transition_ms": 200,
+            "hover_lift_px": 2,
+            "scroll_reveal_strength": 0.3,
+            "nav_pattern": "sticky-top",
+            "cta_style": "solid"
+          }
+        },
+        {
+          "id": 4,
+          "name": "Tactile",
+          "concept": "Quick press feel, no scroll effects",
+          "genes": {
+            "transition_ms": 120,
+            "hover_lift_px": 4,
+            "scroll_reveal_strength": 0.0,
+            "nav_pattern": "sticky-top",
+            "cta_style": "outline"
+          }
+        },
+        {
+          "id": 5,
+          "name": "Cinematic",
+          "concept": "Long reveals, quiet hovers",
+          "genes": {
+            "transition_ms": 550,
+            "hover_lift_px": 1,
+            "scroll_reveal_strength": 0.9,
+            "nav_pattern": "floating-pill",
+            "cta_style": "underline-link"
+          }
+        },
+        {
+          "id": 6,
+          "name": "Brisk",
+          "concept": "Fast and light",
+          "genes": {
+            "transition_ms": 80,
+            "hover_lift_px": 3,
+            "scroll_reveal_strength": 0.2,
+            "nav_pattern": "sticky-top",
+            "cta_style": "solid"
+          }
+        },
+        {
+          "id": 7,
+          "name": "Gallery Hush",
+          "concept": "Moderate fades, no lift, text links",
+          "genes": {
+            "transition_ms": 350,
+            "hover_lift_px": 0,
+            "scroll_reveal_strength": 0.5,
+            "nav_pattern": "static-top",
+            "cta_style": "underline-link"
+          }
+        },
+        {
+          "id": 8,
+          "name": "Playful",
+          "concept": "Big lifts, floating nav",
+          "genes": {
+            "transition_ms": 300,
+            "hover_lift_px": 8,
+            "scroll_reveal_strength": 0.6,
+            "nav_pattern": "floating-pill",
+            "cta_style": "solid"
+          }
+        },
+        {
+          "id": 9,
+          "name": "Utility",
+          "concept": "Minimal motion, outline buttons",
+          "genes": {
+            "transition_ms": 150,
+            "hover_lift_px": 1,
+            "scroll_reveal_strength": 0.0,
+            "nav_pattern": "sticky-top",
+            "cta_style": "outline"
+          }
+        }
+      ],
+      "implementation": {
+        "transition_ms": "265.984 -> --transition: 266ms",
+        "hover_lift_px": "1.6582 -> --lift: 2px (unchanged from before)",
+        "scroll_reveal_strength": "0.4295 -> --reveal: 0.43",
+        "nav_pattern": "static-top -> data-nav=\"static-top\"",
+        "cta_style": "outline -> data-cta=\"outline\""
+      }
+    }
+  ]
+}
